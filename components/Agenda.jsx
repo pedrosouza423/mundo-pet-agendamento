@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import Icon from "./Icon";
 import PeriodSection from "./PeriodSection";
 import AppointmentModal from "./AppointmentModal";
-import { add, createStore, groupByPeriod, isValidISODate, remove, todayISO } from "../lib/agenda";
+import { add, createStore, formatDateBR, groupByPeriod, isValidISODate, remove, todayISO } from "../lib/agenda";
 
 export default function Agenda() {
   const storeRef = useRef(null);
@@ -14,6 +14,9 @@ export default function Agenda() {
   const [viewDate, setViewDate] = useState("");
   const [modalOpen, setModalOpen] = useState(false);
   const [persistent, setPersistent] = useState(true);
+  const [status, setStatus] = useState("");
+  const focusAfter = useRef(null); // id do agendamento que deve receber o foco após remover
+  const today = ready ? todayISO() : "";
 
   // localStorage só existe no cliente: carrega após a hidratação.
   useEffect(() => {
@@ -34,10 +37,29 @@ export default function Agenda() {
 
   const periods = useMemo(() => groupByPeriod(appointments, viewDate), [appointments, viewDate]);
 
+  // Região de status curta para leitores de tela (em vez de anunciar a agenda inteira).
+  useEffect(() => {
+    if (!ready) return;
+    const n = periods.reduce((sum, p) => sum + p.items.length, 0);
+    setStatus(`${n === 0 ? "Nenhum agendamento" : n === 1 ? "1 agendamento" : `${n} agendamentos`} em ${formatDateBR(viewDate)}.`);
+  }, [ready, viewDate, appointments]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Após remover, leva o foco ao item vizinho (ou à data, se a lista ficou vazia).
+  useEffect(() => {
+    if (focusAfter.current === null) return;
+    const id = focusAfter.current;
+    focusAfter.current = null;
+    const target = id && document.querySelector(`[data-remove-id="${id}"]`);
+    (target || document.getElementById("view-date"))?.focus();
+  }, [appointments]);
+
   function handleRemove(a) {
     if (!window.confirm(`Remover o agendamento de ${a.pet} (${a.tutor}) às ${a.time}?`)) return;
+    const day = periods.flatMap((p) => p.items);
+    const i = day.findIndex((x) => x.id === a.id);
+    const neighbor = day[i + 1] || day[i - 1];
+    focusAfter.current = neighbor ? neighbor.id : "";
     commit(remove(appointments, a.id));
-    openerRef.current?.focus();
   }
 
   function handleSave(value) {
@@ -52,7 +74,7 @@ export default function Agenda() {
         <div className="page-head">
           <div>
             <h1>Sua agenda</h1>
-            <p className="muted">Aqui você pode ver todos os clientes e serviços agendados para hoje.</p>
+            <p className="muted">Aqui você pode ver todos os clientes e serviços agendados para {viewDate && viewDate !== today ? formatDateBR(viewDate) : "hoje"}.</p>
           </div>
           <div className="field field--inline">
             <label className="sr-only" htmlFor="view-date">Data da agenda</label>
@@ -73,7 +95,8 @@ export default function Agenda() {
           </p>
         )}
 
-        <div className="agenda" aria-live="polite">
+        <p className="sr-only" role="status">{status}</p>
+        <div className="agenda">
           {ready && periods.map((p) => <PeriodSection key={p.id} period={p} onRemove={handleRemove} />)}
         </div>
       </main>

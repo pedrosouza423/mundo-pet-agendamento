@@ -10,6 +10,7 @@ export default function AppointmentCard({ appointment: a, onRemove }) {
       <button
         type="button"
         className="link"
+        data-remove-id={a.id}
         aria-label={`Remover agendamento de ${a.pet} às ${a.time}`}
         onClick={() => onRemove(a)}
       >
