@@ -24,9 +24,10 @@ test("validação rejeita campos vazios, telefone curto, passado e hora inválid
   assert.equal(L.validate({ ...ok, date: "2024-02-31" }, [], now).errors.date, "Escolha uma data válida.");
 });
 
-test("impede horário duplicado", () => {
+test("impede o mesmo pet/tutor duas vezes no mesmo horário, mas permite outros clientes", () => {
   const list = L.add([], L.validate(ok, [], now).value);
-  assert.match(L.validate(ok, list, now).errors.time, /Já existe/);
+  assert.match(L.validate({ ...ok, pet: " cheddar " }, list, now).errors.time, /já tem/);
+  assert.equal(L.validate({ ...ok, pet: "Mel", tutor: "João" }, list, now).valid, true);
   assert.equal(L.validate({ ...ok, time: "13:00" }, list, now).valid, true);
 });
 
