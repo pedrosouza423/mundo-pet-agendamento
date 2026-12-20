@@ -8,12 +8,12 @@ Agenda de um pet shop em Next.js (App Router) + React, sem bibliotecas extras de
 - Seletor de data (padrão: hoje) para consultar qualquer dia.
 - Modal **"Agende um atendimento"** (Nome do tutor, Nome do pet, Telefone, Descrição do serviço, Data, Hora) com fundo escurecido e desfocado.
 - Agendamentos ordenados por hora e agrupados por período; estado vazio em cada período.
-- Validação com mensagens por campo: campos obrigatórios, telefone com 10–11 dígitos (máscara automática), data não pode estar no passado, horário dentro dos períodos de atendimento e **sem horário duplicado** na mesma data.
+- Validação com mensagens por campo: campos obrigatórios, telefone com 10–11 dígitos (máscara automática), data não pode estar no passado, horário dentro dos períodos de atendimento e sem o **mesmo pet/tutor duplicado** no mesmo horário (vários clientes podem usar a mesma hora).
 - Remoção com confirmação.
 - Persistência em `localStorage`.
 - Layout responsivo: em telas até 720 px os campos e as linhas empilham e o botão "NOVO AGENDAMENTO" fica fixo no rodapé.
 - Acessibilidade: `<dialog>` modal nativo (foco preso, `Esc` fecha, foco volta ao botão de origem), rótulos associados, `aria-invalid` e mensagens de erro ligadas aos campos, foco visível, nomes acessíveis nos botões de remover, `prefers-reduced-motion`.
-- Dados do usuário são inseridos com `textContent` (sem risco de injeção de HTML).
+- Os textos digitados são renderizados pelo React, que faz o escape (sem risco de injeção de HTML).
 
 ## Como executar
 
