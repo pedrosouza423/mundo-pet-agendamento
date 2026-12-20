@@ -1,0 +1,174 @@
+/* Style Guide Mundo Pet */
+:root {
+  --content-primary: #ffffff;
+  --content-secondary: #98959d;
+  --content-tertiary: #666666;
+  --content-brand: #9282fa;
+
+  --bg-primary: #151515;
+  --bg-secondary: #1e1e1e;
+  --bg-tertiary: #23242c;
+  --bg-brand: #9282fa;
+  --bg-highlight: #bdb4fa;
+
+  --border-primary: #3e3c41;
+  --border-secondary: #86818c;
+  --border-brand: #9282fa;
+  --divider: #353339;
+
+  --blue: #027df0;  --blue-dark: #16487a;
+  --yellow: #f0dc02; --yellow-dark: #756e1b;
+  --orange: #f09102; --orange-dark: #75501b;
+  --danger: #ff8a8a;
+
+  --font-title: "Inter Tight", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { background: #151515; }
+body {
+  margin: 0; min-height: 100vh; background: var(--bg-primary); color: var(--content-primary);
+  font: 500 14px/24px var(--font-body); -webkit-font-smoothing: antialiased;
+}
+h1, h2 { font: 700 24px/32px var(--font-title); margin: 0; }
+p { margin: 0; }
+.muted { color: var(--content-secondary); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.icon { width: 20px; height: 20px; flex: none; }
+
+:focus-visible { outline: 2px solid var(--bg-highlight); outline-offset: 2px; }
+
+/* Marca */
+.brand {
+  position: fixed; top: 0; left: 0; z-index: 5; display: flex; align-items: center; gap: 8px;
+  height: 48px; padding: 0 20px; border-radius: 0 0 12px 0; background: var(--bg-tertiary);
+  color: var(--content-brand); font: 700 14px/24px var(--font-body); letter-spacing: .02em;
+}
+.brand .icon { width: 20px; height: 20px; }
+
+/* Página */
+.page { width: min(100% - 48px, 711px); margin: 0 auto; padding: 64px 0 120px; }
+.page-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; margin-bottom: 24px; }
+.page-head .muted { margin-top: 0; }
+
+/* Controles */
+.field { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.field label { font: 700 14px/24px var(--font-body); }
+.control {
+  position: relative; display: flex; align-items: center; height: 48px; padding: 0 12px; gap: 8px;
+  background: var(--bg-tertiary); border: 1px solid var(--border-primary); border-radius: 8px;
+  color: var(--content-secondary); transition: border-color .15s;
+}
+.control:hover { border-color: var(--border-secondary); }
+.control:focus-within { border-color: var(--border-brand); color: var(--content-primary); }
+.control .icon--lead { color: var(--content-brand); }
+.control--select .icon--lead { opacity: .7; }
+.icon--chev { color: var(--content-primary); pointer-events: none; }
+.control input, .control select, .control textarea {
+  flex: 1; min-width: 0; width: 100%; height: 100%; background: transparent; border: 0; outline: 0;
+  color: var(--content-primary); font: 500 14px/24px var(--font-body); padding: 0; appearance: none; -webkit-appearance: none;
+}
+.control textarea { padding: 12px 0; resize: none; height: 80px; }
+.control--area { height: auto; align-items: stretch; padding: 0 12px; }
+.control input::placeholder, .control textarea::placeholder { color: var(--content-secondary); opacity: 1; }
+.control select option { background: var(--bg-tertiary); color: var(--content-primary); }
+/* O seletor nativo de data cobre o campo todo (clique abre o calendário) */
+.control input[type="date"] { color-scheme: dark; }
+.control input[type="date"]::-webkit-calendar-picker-indicator {
+  position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer;
+}
+.control input[type="date"]::-webkit-datetime-edit { padding: 0; }
+.field.invalid .control { border-color: var(--danger); }
+.error { color: var(--danger); font: 500 12px/16px var(--font-body); min-height: 0; }
+.error:empty { display: none; }
+.field--inline .control { width: 176px; }
+
+/* Botão */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; height: 48px; padding: 0 24px;
+  background: var(--bg-brand); color: #000; border: 0; border-radius: 8px; cursor: pointer;
+  font: 700 16px/24px var(--font-body); text-transform: uppercase; transition: background .15s;
+}
+.btn:hover { background: var(--bg-highlight); }
+.cta { position: fixed; right: 30px; bottom: 32px; z-index: 4; }
+.cta .btn { box-shadow: 0 0 40px rgba(146, 130, 250, .35); }
+
+/* Agenda */
+.agenda { display: flex; flex-direction: column; gap: 12px; }
+.period { background: var(--bg-tertiary); border-radius: 12px; padding: 0 0 12px; }
+.period-head {
+  display: flex; align-items: center; gap: 8px; padding: 12px 20px; border-bottom: 1px solid var(--divider);
+}
+.period-head h2 { font: 700 16px/24px var(--font-body); }
+.period-head .range { margin-left: auto; font: 700 16px/24px var(--font-body); color: var(--content-secondary); }
+.period-head .icon { width: 20px; height: 20px; }
+.period--morning .icon { color: var(--blue); }
+.period--afternoon .icon { color: var(--orange); }
+.period--night .icon { color: var(--yellow); }
+.items { list-style: none; margin: 0; padding: 4px 20px 0; }
+.item {
+  display: grid; grid-template-columns: 61px minmax(0, 211px) minmax(0, 1fr) auto; gap: 0 12px;
+  align-items: center; padding: 18px 0 18px 12px; border-bottom: 1px solid var(--divider);
+}
+.item:last-child { border-bottom: 0; }
+.time { font: 700 14px/24px var(--font-body); }
+.who { font: 700 12px/16px var(--font-body); }
+.who span { font-weight: 500; color: var(--content-secondary); }
+.service { font: 500 12px/16px var(--font-body); color: var(--content-secondary); overflow-wrap: anywhere; }
+.link {
+  background: none; border: 0; padding: 4px; margin: -4px; cursor: pointer; border-radius: 4px;
+  font: 500 12px/16px var(--font-body); color: var(--content-tertiary); transition: color .15s;
+}
+.link:hover { color: var(--content-primary); text-decoration: underline; }
+.empty { padding: 20px 32px 8px; color: var(--content-tertiary); font: 500 12px/16px var(--font-body); }
+.notice {
+  margin-bottom: 12px; padding: 12px 16px; border-radius: 8px; background: var(--orange-dark);
+  border: 1px solid var(--orange); font: 500 12px/16px var(--font-body);
+}
+.notice[hidden] { display: none; }
+
+/* Modal */
+dialog {
+  width: min(100% - 40px, 477px); max-height: calc(100vh - 40px); overflow: auto; padding: 40px;
+  background: var(--bg-tertiary); color: var(--content-primary); border: 0; border-radius: 12px;
+  margin: auto;
+}
+dialog::backdrop { background: rgba(21, 21, 21, .7); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+dialog form { display: flex; flex-direction: column; gap: 20px; position: relative; }
+dialog h2 { font: 700 24px/32px var(--font-title); }
+dialog .muted { margin-top: -16px; font-size: 14px; }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.actions { display: flex; justify-content: flex-end; margin-top: 4px; }
+.close {
+  position: absolute; top: -24px; right: -24px; width: 32px; height: 32px; display: grid; place-items: center;
+  background: none; border: 0; border-radius: 8px; color: var(--content-secondary); cursor: pointer;
+}
+.close:hover { color: var(--content-primary); }
+
+/* Mobile */
+@media (max-width: 720px) {
+  .page { width: calc(100% - 40px); padding: 72px 0 112px; }
+  .page-head { flex-direction: column; gap: 16px; }
+  .field--inline .control { width: 176px; }
+  .period-head { padding: 12px 16px; }
+  .items { padding: 0 16px; }
+  .item {
+    grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "time who" "service service" "remove remove";
+    gap: 0 12px; padding: 16px 0 12px 12px;
+  }
+  .item .time { grid-area: time; }
+  .item .who { grid-area: who; font-size: 14px; line-height: 24px; }
+  .item .service { grid-area: service; font-size: 14px; line-height: 24px; color: var(--content-secondary); }
+  .item .link { grid-area: remove; justify-self: end; }
+  .cta {
+    inset: auto 0 0 0; display: flex; justify-content: center; padding: 16px 20px;
+    background: var(--bg-secondary); border-top: 1px solid var(--divider);
+  }
+  dialog { width: calc(100% - 40px); padding: 20px; max-height: calc(100vh - 80px); margin: 64px auto auto; }
+  dialog form { gap: 16px; }
+  .row { grid-template-columns: 1fr; gap: 16px; }
+  .close { top: 0; right: 0; }
+  dialog h2 { padding-right: 32px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
