@@ -25,16 +25,17 @@ export default function AppointmentModal({ open, defaultDate, appointments, onCl
   const dialogRef = useRef(null);
   const [values, setValues] = useState(EMPTY);
   const [errors, setErrors] = useState({});
+  const [minDate, setMinDate] = useState(undefined); // só no cliente: evita divergência de hidratação
 
   // Abre/fecha o <dialog> nativo (foco preso, Esc fecha, ::backdrop).
   useEffect(() => {
     const dlg = dialogRef.current;
     if (!dlg) return;
     if (open && !dlg.open) {
-      const date = defaultDate < todayISO() ? todayISO() : defaultDate;
-      const taken = appointments.filter((a) => a.date === date).map((a) => a.time);
-      const times = availableTimes();
-      setValues({ ...EMPTY, date, time: times.find((t) => !taken.includes(t)) || times[0] });
+      const today = todayISO();
+      const date = defaultDate < today ? today : defaultDate;
+      setMinDate(today);
+      setValues({ ...EMPTY, date, time: availableTimes()[0] });
       setErrors({});
       dlg.showModal();
       dlg.querySelector("#f-tutor")?.focus();
@@ -73,14 +74,19 @@ export default function AppointmentModal({ open, defaultDate, appointments, onCl
       aria-labelledby="modal-title"
       aria-describedby="modal-desc"
       onClose={onClose}
-      onMouseDown={(e) => { if (e.target === dialogRef.current) dialogRef.current.close(); }}
+      onMouseDown={(e) => {
+        // Só o fundo escurecido fecha: clique fora do retângulo do dialog (o padding não conta).
+        const r = dialogRef.current.getBoundingClientRect();
+        const inside = e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
+        if (!inside) dialogRef.current.close();
+      }}
     >
       <form noValidate onSubmit={submit}>
         <button type="button" className="close" aria-label="Fechar" onClick={() => dialogRef.current.close()}>
           <Icon name="close" />
         </button>
         <h2 id="modal-title">Agende um atendimento</h2>
-        <p className="muted" id="modal-desc">Preencha os dados do cliente para realizar o agendamento:</p>
+        <p className="muted" id="modal-desc">Preencha os dados do cliente para realizar o agendamento</p>
 
         <Field id="f-tutor" label="Nome do tutor" icon="user" error={errors.tutor}>
           <input {...props("tutor")} type="text" placeholder="Helena Souza" autoComplete="name" maxLength={60} />
@@ -96,7 +102,7 @@ export default function AppointmentModal({ open, defaultDate, appointments, onCl
         </Field>
         <div className="row">
           <Field id="f-date" label="Data" icon="calendar" select error={errors.date}>
-            <input {...props("date")} type="date" min={todayISO()} />
+            <input {...props("date")} type="date" min={minDate} />
           </Field>
           <Field id="f-time" label="Hora" icon="clock" select error={errors.time}>
             <select {...props("time")}>
